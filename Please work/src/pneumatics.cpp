@@ -12,7 +12,7 @@ void pneumatics_update(pros::Controller& controller) {
 	// so holding a button only toggles once.
 
 	// X button toggles the claw
-	bool x_pressed = controller.get_digital(pros::E_CONTROLLER_DIGITAL_X);
+	bool x_pressed = controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y);
 	if (x_pressed && !x_was_pressed) {
 		claw_state = !claw_state;
 		long_claw_state = !long_claw_state;

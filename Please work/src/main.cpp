@@ -7,6 +7,7 @@
 #include "robot-config.h"
 #include "pneumatics.h"
 #include "lift.h"
+#include <cstdint>
 
 
 
@@ -94,15 +95,37 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    // 1. Reset the robot's coordinates to 0,0 heading 0
-    chassis.setPose(0, 0, 0); //
+    left_motor_group.move(-50);
+    right_motor_group.move(-50);
 
-    // 2. Command the robot to drive 15 inches straight forward 
-    // Arguments: X-coordinate, Y-coordinate, timeout in milliseconds
-   chassis.moveToPose(10, 10, 90, 4000);
-   chassis.turnToHeading(270, 4000);
+    pros::delay(1000);
 
-}
+    left_motor_group.move(0);
+    right_motor_group.move(0);
+
+    // Turn 180 degrees
+    left_motor_group.move(-50);
+    right_motor_group.move(50);
+    pros::delay(1300);   // Adjust until the robot turns 180°
+    left_motor_group.move(0);
+    right_motor_group.move(0);
+
+    // Drive forward again
+    for (int8_t i = 0; i < 2; i++){
+        left_motor_group.move(-50);
+        right_motor_group.move(-50);
+        pros::delay(1100);  // Adjust for how far you want to drive
+        left_motor_group.move(50);
+        right_motor_group.move(50);
+        pros::delay(1000);  // Adjust for how far you want to drive
+
+    }
+    left_motor_group.move(0);
+    right_motor_group.move(0);
+
+
+
+  }
 /**
  * Runs the operator control code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
