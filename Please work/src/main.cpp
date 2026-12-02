@@ -1,17 +1,16 @@
 #include "main.h"
+#include "intake.h"
+#include "claw.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "pros/misc.h"
 #include "pros/misc.hpp"
 #include "robot-config.h"
 #include "pneumatics.h"
+#include "lift.h"
+#include <cstdint>
 
 
-/**
- * A callback function for LLEMU's center button.
- *
- * When this callback is fired, it will toggle line 2 of the LCD text between
- * "I was pressed!" and nothing.
- */
+
 
 
 void on_center_button() {
@@ -57,7 +56,7 @@ void initialize() {
             lemlib::Pose pose = chassis.getPose();
             pros::lcd::print(1, "X: %.2f  Y: %.2f", pose.x, pose.y);
             pros::lcd::print(2, "Theta: %.2f", pose.theta);
-            pros::lcd::print(3, "IMU: %.2f", imu.get_heading()); // remove if your IMU has a different name
+            pros::lcd::print(3, "IMU: %.2f", imu.get_heading()); 
             pros::delay(50);
         }
     });
@@ -96,13 +95,37 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    // 1. Reset the robot's coordinates to 0,0 heading 0
-    chassis.setPose(0, 0, 0); //
+    left_motor_group.move(-50);
+    right_motor_group.move(-50);
 
-    // 2. Command the robot to drive 15 inches straight forward 
-    // Arguments: X-coordinate, Y-coordinate, timeout in milliseconds
-    chassis.moveToPoint(0, 15, 4000); //
-}
+    pros::delay(1000);
+
+    left_motor_group.move(0);
+    right_motor_group.move(0);
+
+    // Turn 180 degrees
+    left_motor_group.move(-50);
+    right_motor_group.move(50);
+    pros::delay(1300);   // Adjust until the robot turns 180°
+    left_motor_group.move(0);
+    right_motor_group.move(0);
+
+    // Drive forward again
+    for (int8_t i = 0; i < 2; i++){
+        left_motor_group.move(-50);
+        right_motor_group.move(-50);
+        pros::delay(1100);  // Adjust for how far you want to drive
+        left_motor_group.move(50);
+        right_motor_group.move(50);
+        pros::delay(1000);  // Adjust for how far you want to drive
+
+    }
+    left_motor_group.move(0);
+    right_motor_group.move(0);
+
+
+
+  }
 /**
  * Runs the operator control code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
@@ -118,54 +141,25 @@ void autonomous() {
  */
 
 void opcontrol() {
-
+    // autonomous();
     while (true) {
         // Read joysticks
-		autonomous();
+		// autonomous();
         int forwardSpeed = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int turnSpeed = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
         chassis.arcade(forwardSpeed, turnSpeed);
-
         // Jakes test
-        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-            motor20.move(20);
-        } else {
-            motor20.move(0);
-        }
-        
-        // Right Trigger turns claw on
-        static bool claw_state = false;
-        static bool x_was_pressed = false;
-
-        bool x_pressed = master.get_digital(pros::E_CONTROLLER_DIGITAL_X);
-        if (x_pressed && !x_was_pressed) {
-            claw_state = !claw_state;
-            claw.set_value(claw_state);
-        }
-        x_was_pressed = x_pressed;
-
-        static bool claw_state2 = false;
-        static bool y_was_pressed = false;
-
-        bool y_pressed = master.get_digital(pros::E_CONTROLLER_DIGITAL_Y);
-        if (y_pressed && !y_was_pressed) {
-            claw_state2 = !claw_state2;
-            long_claw.set_value(claw_state2);
-        }
-        y_was_pressed = y_pressed;
-
-        motor1.move_velocity(200);
-
+        pneumatics_update(master);
        
-	
-        
+        lift_movement(master);
 
- 
+        intakein(master);
+       
+        claw_update(master);
+
+
         pros::delay(20);
-
-
-
     }
 }
 

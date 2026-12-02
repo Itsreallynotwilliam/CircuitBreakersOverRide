@@ -11,10 +11,16 @@ extern pros::MotorGroup left_motor_group;
 extern pros::MotorGroup right_motor_group;
 extern lemlib::Chassis chassis;
 
+extern pros::Motor IntakeMotor;
+
+extern pros::Motor ClawMotor;
+
 //bot motors
 extern pros::Motor motor1;
 extern pros::Motor motor20;
 
+extern pros::Motor LeftLiftMotor;
+extern pros::Motor RightLiftMotor;
 
 
 extern pros::Imu imu;
