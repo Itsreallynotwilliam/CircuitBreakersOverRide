@@ -64,6 +64,9 @@ void initialize() {
     pros::lcd::set_text(5, "Calibrating...");
     chassis.calibrate();   // keep the robot completely still here
     pros::lcd::set_text(5, "Calibrated!");
+
+    LeftLiftMotor.set_brake_mode(pros::MotorBrake::hold);
+    RightLiftMotor.set_brake_mode(pros::MotorBrake::hold);
 }
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -95,33 +98,33 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    left_motor_group.move(-50);
-    right_motor_group.move(-50);
+    // left_motor_group.move(-50);
+    // right_motor_group.move(-50);
 
-    pros::delay(1000);
+    // pros::delay(1000);
 
-    left_motor_group.move(0);
-    right_motor_group.move(0);
+    // left_motor_group.move(0);
+    // right_motor_group.move(0);
 
-    // Turn 180 degrees
-    left_motor_group.move(-50);
-    right_motor_group.move(50);
-    pros::delay(1300);   // Adjust until the robot turns 180°
-    left_motor_group.move(0);
-    right_motor_group.move(0);
+    // // Turn 180 degrees
+    // left_motor_group.move(-50);
+    // right_motor_group.move(50);
+    // pros::delay(1300);   // Adjust until the robot turns 180°
+    // left_motor_group.move(0);
+    // right_motor_group.move(0);
 
-    // Drive forward again
-    for (int8_t i = 0; i < 2; i++){
-        left_motor_group.move(-50);
-        right_motor_group.move(-50);
-        pros::delay(1100);  // Adjust for how far you want to drive
-        left_motor_group.move(50);
-        right_motor_group.move(50);
-        pros::delay(1000);  // Adjust for how far you want to drive
+    // // Drive forward again
+    // for (int8_t i = 0; i < 2; i++){
+    //     left_motor_group.move(-50);
+    //     right_motor_group.move(-50);
+    //     pros::delay(1100);  // Adjust for how far you want to drive
+    //     left_motor_group.move(50);
+    //     right_motor_group.move(50);
+    //     pros::delay(1000);  // Adjust for how far you want to drive
 
-    }
-    left_motor_group.move(0);
-    right_motor_group.move(0);
+    // }
+    // left_motor_group.move(0);
+    // right_motor_group.move(0);
 
 
 
@@ -154,7 +157,7 @@ void opcontrol() {
         // Jakes test
         pneumatics_update(master);
        
-        lift_movement(master, clawZeroed);
+        lift_movement(master);
 
         intakein(master);
        

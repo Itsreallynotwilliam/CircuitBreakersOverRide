@@ -7,7 +7,7 @@ void claw_update(pros::Controller& controller) {
 
 
 
-    if (up && !down) ClawMotor.move_absolute(30, 60);
+    if (up && !down) ClawMotor.move_absolute(50, 60);
     if (down && !up) ClawMotor.move_absolute(-30, 60);
 
  

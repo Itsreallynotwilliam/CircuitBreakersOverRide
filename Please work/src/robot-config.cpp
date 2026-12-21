@@ -2,9 +2,9 @@
 #include "main.h"
 #include "pros/abstract_motor.hpp"
 // left motor group
-pros::MotorGroup left_motor_group({5, 6}, pros::MotorGears::blue);
+pros::MotorGroup left_motor_group({-4, -20}, pros::MotorGears::blue);
 // right motor group
-pros::MotorGroup right_motor_group({-3, 20}, pros::MotorGears::blue);
+pros::MotorGroup right_motor_group({5, 6}, pros::MotorGears::blue);
 
 //controller 
 pros::Controller master(pros::E_CONTROLLER_MASTER);

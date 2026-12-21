@@ -1,4 +1,5 @@
 #include "pneumatics.h"
+#include "pros/misc.h"
 #include "robot-config.h" // claw and long_claw are declared here
 
 static bool claw_state = false;
@@ -12,7 +13,7 @@ void pneumatics_update(pros::Controller& controller) {
 	// so holding a button only toggles once.
 
 	// X button toggles the claw
-	bool x_pressed = controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y);
+	bool x_pressed = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
 	if (x_pressed && !x_was_pressed) {
 		claw_state = !claw_state;
 		long_claw_state = !long_claw_state;
