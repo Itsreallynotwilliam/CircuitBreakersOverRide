@@ -1,5 +1,5 @@
 #ifndef _PROS_ROBOT_CONFIGS_H_
-#define _PRO_ROBOT_CONFIGS_H_
+#define _PROS_ROBOT_CONFIGS_H_
 #include "main.h"
 #include "lemlib/api.hpp"
 
@@ -14,6 +14,7 @@ extern lemlib::Chassis chassis;
 extern pros::Motor IntakeMotor;
 
 extern pros::Motor ClawMotor;
+
 
 //bot motors
 extern pros::Motor motor1;

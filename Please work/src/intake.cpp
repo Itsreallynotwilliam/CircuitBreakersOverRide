@@ -3,8 +3,8 @@
 #include "robot-config.h"
 
 void intakein(pros::Controller& controller) {
-    bool in = controller.get_digital(pros::E_CONTROLLER_DIGITAL_X);
-    bool out = controller.get_digital(pros::E_CONTROLLER_DIGITAL_B);
+    bool in = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
+    bool out = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
 
     if (in && !out) {
         IntakeMotor.move(127);

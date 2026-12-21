@@ -141,18 +141,20 @@ void autonomous() {
  */
 
 void opcontrol() {
+    const bool clawZeroed = ClawMotor.set_encoder_units(pros::MotorUnits::degrees) == 1 &&
+                            ClawMotor.tare_position() == 1;
     // autonomous();
     while (true) {
         // Read joysticks
 		// autonomous();
         int forwardSpeed = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-        int turnSpeed = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+        int turnSpeed = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 
         chassis.arcade(forwardSpeed, turnSpeed);
         // Jakes test
         pneumatics_update(master);
        
-        lift_movement(master);
+        lift_movement(master, clawZeroed);
 
         intakein(master);
        
